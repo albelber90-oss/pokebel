@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pokédex - Encuentra y explora tus Pokémon favoritos de la primera generación">
+    <meta name="theme-color" content="#0F172A">
+    <title>Pokédex - Explora los Pokémon</title>
+    <link rel="preconnect" href="https://pokeapi.co">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header" role="banner">
+        <h1>Pokédex</h1>
+        <p>Explora los primeros 151 Pokémon</p>
+    </header>
+
+    <main class="main-content" role="main">
+        <section class="search-section" aria-label="Búsqueda y filtros">
+            <div class="search-container" role="search">
+                <input 
+                    type="search" 
+                    id="search-input" 
+                    placeholder="Buscar por nombre o número..." 
+                    aria-label="Buscar Pokémon"
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+                <select 
+                    id="type-filter" 
+                    aria-label="Filtrar por tipo"
+                >
+                    <option value="">Todos los tipos</option>
+                    <option value="normal">Normal</option>
+                    <option value="fire">Fuego</option>
+                    <option value="water">Agua</option>
+                    <option value="electric">Eléctrico</option>
+                    <option value="grass">Planta</option>
+                    <option value="ice">Hielo</option>
+                    <option value="fighting">Lucha</option>
+                    <option value="poison">Veneno</option>
+                    <option value="ground">Tierra</option>
+                    <option value="flying">Volador</option>
+                    <option value="psychic">Psíquico</option>
+                    <option value="bug">Bicho</option>
+                    <option value="rock">Roca</option>
+                    <option value="ghost">Fantasma</option>
+                    <option value="dragon">Dragón</option>
+                    <option value="dark">Siniestro</option>
+                    <option value="steel">Acero</option>
+                    <option value="fairy">Hada</option>
+                </select>
+                <select 
+                    id="generation-filter" 
+                    aria-label="Seleccionar generación"
+                >
+                    <option value="1">Generación 1 (Kanto)</option>
+                    <option value="2">Generación 2 (Johto)</option>
+                    <option value="3">Generación 3 (Hoenn)</option>
+                    <option value="4">Generación 4 (Sinnoh)</option>
+                    <option value="5">Generación 5 (Unova)</option>
+                    <option value="6">Generación 6 (Kalos)</option>
+                    <option value="7">Generación 7 (Alola)</option>
+                    <option value="8">Generación 8 (Galar)</option>
+                    <option value="9">Generación 9 (Paldea)</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="pokemon-section" aria-label="Lista de Pokémon">
+            <div id="pokemon-container" class="pokemon-grid" role="grid" aria-live="polite">
+                <!-- Pokémon cards will be injected here -->
+            </div>
+        </section>
+
+        <div id="loading" class="loading" role="status" aria-live="assertive">
+            <div class="pokeball" aria-hidden="true"></div>
+            <p>Cargando Pokémon...</p>
+        </div>
+    </main>
+
+    <dialog id="modal" class="modal" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content" role="document">
+            <button class="close-btn" aria-label="Cerrar detalles" type="button">&times;</button>
+            <div id="pokemon-detail">
+                <!-- Pokemon details will be injected here -->
+            </div>
+        </div>
+    </dialog>
+
+    <footer class="footer" role="contentinfo">
+        <p>Datos proporcionados por <a href="https://pokeapi.co" target="_blank" rel="noopener">PokeAPI</a></p>
+    </footer>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
